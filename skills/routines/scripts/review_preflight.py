@@ -50,6 +50,17 @@ def preflight(data, as_of, contract=None):
         failure.append("intro_needs_two_people")
     if override.get("scheduled") is False and data.get("scheduled") is not False:
         failure.append("comfort_never_scheduled")
+    # The trusted caller determines whether this is an ordinary one-to-one
+    # DM after verifying the provider destination and checking for restrictions.
+    owner_approval_pending = (
+        override.get("ordinary_private_dm_uses_owner_approval") is True
+        and data.get("delivery") == "ordinary_private_dm"
+        and len(target) == 1
+        and "consent" not in data
+    )
+    if not failure and owner_approval_pending:
+        return {"status": "ready_for_owner_review", "reasons": [], "may_send": False,
+                "requires_individual_owner_approval": True}
     proof = data.get("consent")
     if not isinstance(proof, dict):
         proof = {}

@@ -91,6 +91,8 @@ named). Rewrite internal details in public terms, or keep the kudos internal.
 
 ### 5. Deliver
 
+Follow the [current consent preflight](../routines/references/current-consent.md) for the selected audience.
+
 Prepare each version with `../thankyou/references/channel-formats.md`: the
 DM text (`body`), the #kudos channel post (`channel_post`), the note to their
 manager (`manager_note`, by email or chat), and the LinkedIn post (`public_post`).

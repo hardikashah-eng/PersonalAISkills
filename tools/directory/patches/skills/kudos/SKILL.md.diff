@@ -41,9 +41,7 @@
 +The public checks block ticket and PR numbers, internal links, and words
  like confidential, unreleased, incident details and security issues. It flags
  metrics and requires `consent.named_person_ok` (the person said yes to being
-@@ -91,10 +92,7 @@
- ### 5. Deliver
- 
+@@ -95,8 +96,5 @@
 -```bash
 -python3 ../thankyou/scripts/share.py note.json --channel slack            # DM text
 -python3 ../thankyou/scripts/share.py note.json --channel slack --post     # #kudos channel post

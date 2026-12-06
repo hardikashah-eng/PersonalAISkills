@@ -27,11 +27,27 @@ class ReviewTests(unittest.TestCase):
                     self.assertFalse(o["may_send"])
                     if "reason" in f:
                         self.assertIn(f["reason"], o["reasons"])
-            for skill in ("thankyou", "intro", "comfort"):
+            for skill in ("thankyou", "kudos", "intro", "comfort"):
                 self.assertIn("../routines/references/current-consent.md",
                               (edition / "skills" / skill / "SKILL.md").read_text())
             self.assertNotIn("scripts/review_preflight.py",
                              (DIRECTORY / "skills/routines/references/current-consent.md").read_text())
+
+    def test_ordinary_private_dm_needs_individual_owner_approval_not_recipient_opt_in(self):
+        as_of = "2026-12-06T12:00:00+00:00"
+        for edition in (ROOT, DIRECTORY):
+            contract = json.loads((edition / "skills/routines/references/review-contract.json").read_text())
+            for skill in ("thankyou", "kudos"):
+                with self.subTest(edition=edition.name, skill=skill):
+                    packet = dict(skill=skill, scheduled=True, recipients=["person-a"], channel="dm-a",
+                                  revision="rev-a", delivery="ordinary_private_dm")
+                    out = mod.preflight(packet, as_of, contract)
+                    self.assertEqual(out["status"], "ready_for_owner_review")
+                    self.assertTrue(out["requires_individual_owner_approval"])
+                    self.assertFalse(out["may_send"])
+                    for change in (dict(consent={"status": "withdrawn"}), dict(delivery="public"),
+                                   dict(recipients=["person-a", "person-b"])):
+                        self.assertEqual(mod.preflight({**packet, **change}, as_of, contract)["status"], "review")
 
     def test_cli_receipts_fail_closed_and_do_not_copy_private_values(self):
         data = {
@@ -68,6 +84,8 @@ class ReviewTests(unittest.TestCase):
                                str(ROOT / "skills/routines/examples/team-lead/routines.json"), "--json"],
                               check=True, text=True, capture_output=True)
         full = json.loads(proc.stdout)
+        committed = json.loads((ROOT / "skills/routines/examples/team-lead/routines-plan.json").read_text())
+        self.assertEqual(full, committed, "regenerate the full edition's committed routines plan")
         directory = json.loads((DIRECTORY / "skills/routines/examples/team-lead/routines-plan.json").read_text())
         for out in (full, directory):
             self.assertTrue(out)

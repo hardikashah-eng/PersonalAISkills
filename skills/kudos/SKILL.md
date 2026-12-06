@@ -90,6 +90,8 @@ named). Rewrite internal details in public terms, or keep the kudos internal.
 
 ### 5. Deliver
 
+Follow the [current consent preflight](../routines/references/current-consent.md) for the selected audience.
+
 ```bash
 python3 ../thankyou/scripts/share.py note.json --channel slack            # DM text
 python3 ../thankyou/scripts/share.py note.json --channel slack --post     # #kudos channel post

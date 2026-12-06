@@ -1,6 +1,6 @@
 --- a/skills/routines/references/current-consent.md
 +++ b/skills/routines/references/current-consent.md
-@@ -23,5 +23,4 @@
+@@ -33,5 +33,4 @@
     requires the owner's current exact approval at delivery.
  
 -Full edition: `python3 skills/routines/scripts/review_preflight.py preflight packet.json`.

@@ -3,7 +3,18 @@
   "max_consent_age_hours": 24,
   "can_send": false,
   "skill_overrides": {
-    "intro": {"required_recipients": 2, "all_recipients_opt_in": true},
-    "comfort": {"scheduled": false}
+    "intro": {
+      "required_recipients": 2,
+      "all_recipients_opt_in": true
+    },
+    "comfort": {
+      "scheduled": false
+    },
+    "thankyou": {
+      "ordinary_private_dm_uses_owner_approval": true
+    },
+    "kudos": {
+      "ordinary_private_dm_uses_owner_approval": true
+    }
   }
 }

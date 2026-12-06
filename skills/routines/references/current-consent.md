@@ -12,8 +12,18 @@ a private owner review only. No consent state automatically sends anything.
    expired or more than 24 hours since verification goes to review. Do not
    contact recipients to perform this check; seek private owner review
    instead. Check again immediately before any later authorized send.
-3. **ThankYou:** show the one exact message, recipient, channel and attachments
-   for approval; a past approval never covers changed content or recipients.
+3. **ThankYou and Kudos, ordinary one-to-one DMs:** no separate recipient
+   opt-in is required for a routine, non-sensitive note to the intended
+   recipient. Verify it is a one-to-one DM in the connected service's recipient
+   and destination metadata. Use the owner's explicit approval in the private
+   review thread as the authorization source for the exact message, recipient,
+   channel and attachments. If there is no such approval yet, show the draft
+   in the ordinary owner review list for individual approval, not in “send
+   all.” Do not use this path for protected information, a known objection,
+   prior withdrawn approval, a different audience, or any situation that
+   needs separate opt-in or permission. For channel, manager and public posts,
+   check the applicable audience and permissions separately. Never reuse
+   approval after a material change.
 4. **Intro:** private opt-in asks are separate. Don't draft or send the actual
    introduction before both named people agree to it. A changed pairing or
    one missing opt-in returns to review with no contact details in any shared copy.
@@ -31,4 +41,8 @@ A packet uses `skill`, `scheduled`, `recipients` (opaque IDs), `channel`
 binding fields, offset-aware `checked_at`, optional `expires_at`, and
 `opted_in` (both recipient IDs for Intro). A caller verifies consent from its
 source; the helper checks packet consistency, not the identity or authority
-of the person who supplied it. Don't copy the packet into a recipient draft.
+of the person who supplied it. For the ordinary DM case above, a trusted
+caller may set `delivery: "ordinary_private_dm"` and omit `consent` when no
+approval record exists; the helper then flags that individual approval is
+still required. Never omit an existing negative, stale or mismatched record
+to use this path. Don't copy the packet into a recipient draft.

@@ -31,8 +31,11 @@ APPROVAL_RULE = (
     "End with a review list: number each item and show the recipient, the channel, the full draft, and the "
     "safety-check result. Recheck current consent for the exact recipients, channel and draft revision "
     "from its authorized source during this run and again before any approved send. Missing, stale, withdrawn "
-    "or mismatched consent goes under Needs review and is never in send all. Do not contact recipients to "
-    "verify consent. See skills/routines/references/current-consent.md. I will reply with what to send, edit "
+    "or mismatched consent goes under Needs review and is never in send all. For ordinary ThankYou or Kudos "
+    "DMs, verify the one-to-one destination in the connected service and obtain my individual approval of "
+    "the exact draft here instead of asking for recipient opt-in; keep these out of send all until individually "
+    "approved. Do not contact recipients to verify consent. See skills/routines/references/current-consent.md. "
+    "I will reply with what to send, edit "
     "or skip; act only on exact items I approve in that reply."
 )
 
