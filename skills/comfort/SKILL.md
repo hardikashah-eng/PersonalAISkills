@@ -135,3 +135,5 @@ Same format as ThankYou, plus:
 - `references/customs.md`: mourning customs and phrases to check before using
 - `examples/`: a sympathy card for a colleague's loss, and a message to a friend after a layoff
 - Shared with ThankYou: `../thankyou/references/{light-moments,sketch,safety,language,relationships-and-culture,delivery}.md` and `../thankyou/scripts/`
+
+Apply the [current consent preflight](../routines/references/current-consent.md); never generate this skill's drafts on a schedule.

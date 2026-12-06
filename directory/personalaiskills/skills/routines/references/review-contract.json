@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "max_consent_age_hours": 24,
+  "can_send": false,
+  "skill_overrides": {
+    "intro": {"required_recipients": 2, "all_recipients_opt_in": true},
+    "comfort": {"scheduled": false}
+  }
+}

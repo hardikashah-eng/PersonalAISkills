@@ -133,3 +133,5 @@ user a review list. Nothing is posted until the user approves each one.
 - `references/linkedin.md`: when a public post is OK, consent, company policy, how to post
 - `scripts/work_context.py`: read a GitHub PR or issue (read-only) for the facts
 - `examples/bea-retry-fix/`: one fix, four versions (DM, #kudos, manager note, LinkedIn)
+
+Include [evidence receipts](references/evidence-receipts.md) in the private draft preview and exclude them from the share copy.

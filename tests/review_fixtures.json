@@ -1,0 +1,245 @@
+{
+  "as_of": "2026-12-06T12:00:00+00:00",
+  "cases": [
+    {
+      "name": "thankyou exact item",
+      "packet": {
+        "skill": "thankyou",
+        "scheduled": true,
+        "recipients": [
+          "person-a"
+        ],
+        "channel": "dm-a",
+        "revision": "rev-a",
+        "consent": {
+          "status": "verified",
+          "checked_at": "2026-12-06T08:00:00+00:00",
+          "recipients": [
+            "person-a"
+          ],
+          "channel": "dm-a",
+          "revision": "rev-a"
+        }
+      },
+      "expected": "ready_for_owner_review"
+    },
+    {
+      "name": "thankyou changed revision",
+      "packet": {
+        "skill": "thankyou",
+        "scheduled": true,
+        "recipients": [
+          "person-a"
+        ],
+        "channel": "dm-a",
+        "revision": "edited",
+        "consent": {
+          "status": "verified",
+          "checked_at": "2026-12-06T08:00:00+00:00",
+          "recipients": [
+            "person-a"
+          ],
+          "channel": "dm-a",
+          "revision": "rev-a"
+        }
+      },
+      "expected": "review",
+      "reason": "consent_does_not_match_exact_item"
+    },
+    {
+      "name": "thankyou added recipient",
+      "packet": {
+        "skill": "thankyou",
+        "scheduled": true,
+        "recipients": [
+          "person-a",
+          "person-c"
+        ],
+        "channel": "dm-a",
+        "revision": "rev-a",
+        "consent": {
+          "status": "verified",
+          "checked_at": "2026-12-06T08:00:00+00:00",
+          "recipients": [
+            "person-a"
+          ],
+          "channel": "dm-a",
+          "revision": "rev-a"
+        }
+      },
+      "expected": "review",
+      "reason": "consent_does_not_match_exact_item"
+    },
+    {
+      "name": "thankyou stale",
+      "packet": {
+        "skill": "thankyou",
+        "scheduled": true,
+        "recipients": [
+          "person-a"
+        ],
+        "channel": "dm-a",
+        "revision": "rev-a",
+        "consent": {
+          "status": "verified",
+          "checked_at": "2026-12-05T11:59:00+00:00",
+          "recipients": [
+            "person-a"
+          ],
+          "channel": "dm-a",
+          "revision": "rev-a"
+        }
+      },
+      "expected": "review",
+      "reason": "consent_missing_stale_or_withdrawn"
+    },
+    {
+      "name": "thankyou withdrawn",
+      "packet": {
+        "skill": "thankyou",
+        "scheduled": true,
+        "recipients": [
+          "person-a"
+        ],
+        "channel": "dm-a",
+        "revision": "rev-a",
+        "consent": {
+          "status": "withdrawn",
+          "checked_at": "2026-12-06T08:00:00+00:00",
+          "recipients": [
+            "person-a"
+          ],
+          "channel": "dm-a",
+          "revision": "rev-a"
+        }
+      },
+      "expected": "review",
+      "reason": "consent_missing_stale_or_withdrawn"
+    },
+    {
+      "name": "thankyou expired",
+      "packet": {
+        "skill": "thankyou",
+        "scheduled": true,
+        "recipients": [
+          "person-a"
+        ],
+        "channel": "dm-a",
+        "revision": "rev-a",
+        "consent": {
+          "status": "verified",
+          "checked_at": "2026-12-06T08:00:00+00:00",
+          "recipients": [
+            "person-a"
+          ],
+          "channel": "dm-a",
+          "revision": "rev-a",
+          "expires_at": "2026-12-06T11:00:00+00:00"
+        }
+      },
+      "expected": "review",
+      "reason": "consent_expired"
+    },
+    {
+      "name": "intro both independently opted in",
+      "packet": {
+        "skill": "intro",
+        "scheduled": true,
+        "recipients": [
+          "person-a",
+          "person-b"
+        ],
+        "channel": "pair-dm",
+        "revision": "rev-a",
+        "consent": {
+          "status": "verified",
+          "checked_at": "2026-12-06T08:00:00+00:00",
+          "recipients": [
+            "person-b",
+            "person-a"
+          ],
+          "channel": "pair-dm",
+          "revision": "rev-a",
+          "opted_in": [
+            "person-a",
+            "person-b"
+          ]
+        }
+      },
+      "expected": "ready_for_owner_review"
+    },
+    {
+      "name": "intro only one opted in",
+      "packet": {
+        "skill": "intro",
+        "scheduled": true,
+        "recipients": [
+          "person-a",
+          "person-b"
+        ],
+        "channel": "pair-dm",
+        "revision": "rev-a",
+        "consent": {
+          "status": "verified",
+          "checked_at": "2026-12-06T08:00:00+00:00",
+          "recipients": [
+            "person-b",
+            "person-a"
+          ],
+          "channel": "pair-dm",
+          "revision": "rev-a",
+          "opted_in": [
+            "person-a"
+          ]
+        }
+      },
+      "expected": "review",
+      "reason": "double_opt_in_missing"
+    },
+    {
+      "name": "comfort scheduled",
+      "packet": {
+        "skill": "comfort",
+        "scheduled": true,
+        "recipients": [
+          "person-a"
+        ],
+        "channel": "dm-a",
+        "revision": "rev-a",
+        "consent": {
+          "status": "verified",
+          "checked_at": "2026-12-06T08:00:00+00:00",
+          "recipients": [
+            "person-a"
+          ],
+          "channel": "dm-a",
+          "revision": "rev-a"
+        }
+      },
+      "expected": "review",
+      "reason": "comfort_never_scheduled"
+    },
+    {
+      "name": "comfort requested manually",
+      "packet": {
+        "skill": "comfort",
+        "scheduled": false,
+        "recipients": [
+          "person-a"
+        ],
+        "channel": "dm-a",
+        "revision": "rev-a",
+        "consent": {
+          "status": "verified",
+          "checked_at": "2026-12-06T08:00:00+00:00",
+          "recipients": [
+            "person-a"
+          ],
+          "channel": "dm-a",
+          "revision": "rev-a"
+        }
+      },
+      "expected": "ready_for_owner_review"
+    }
+  ]
+}

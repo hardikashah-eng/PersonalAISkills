@@ -419,3 +419,5 @@ check compares against.
 - `references/safety-checklist.md` — the PII / financial / health / harshness checklist, with extra checks by kind of note
 - `references/card-layout.md` — how to build the printable HTML card from note.json, the artwork and the photo
 - `examples/` — finished samples (note.json, the artwork, the rendered card)
+
+Before any handoff, apply the [current consent preflight](../routines/references/current-consent.md).

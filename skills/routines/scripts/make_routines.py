@@ -29,7 +29,11 @@ APPROVAL_RULE = (
     "Approval rule: you prepare drafts only. Do not send, post, comment, message anyone, or write to the "
     "growth log or any shared tool during this run, except the one review message to me. "
     "End with a review list: number each item and show the recipient, the channel, the full draft, and the "
-    "safety-check result. I will reply with what to send, edit or skip; act only on items I approve in that reply."
+    "safety-check result. Recheck current consent for the exact recipients, channel and draft revision "
+    "from its authorized source during this run and again before any approved send. Missing, stale, withdrawn "
+    "or mismatched consent goes under Needs review and is never in send all. Do not contact recipients to "
+    "verify consent. See skills/routines/references/current-consent.md. I will reply with what to send, edit "
+    "or skip; act only on exact items I approve in that reply."
 )
 
 PRIVACY_RULE = (

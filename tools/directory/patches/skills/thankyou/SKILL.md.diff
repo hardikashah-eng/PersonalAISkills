@@ -110,7 +110,7 @@
 +check compares against.
  
  ## Files
-@@ -429,10 +414,8 @@
+@@ -429,12 +414,10 @@
  - `references/fun-facts.md` — the optional P.S. fun fact: rules and a verified fact bank with sources
  - `references/sketch.md` — no photo: a drawn pencil sketch, or a freely licensed stock photo as a sketch; honesty rules
 -- `scripts/sketch_photo.py` — turns a stock photo into a graphite pencil sketch (needs Pillow; strips metadata)
@@ -126,3 +126,5 @@
 +- `references/safety-checklist.md` — the PII / financial / health / harshness checklist, with extra checks by kind of note
 +- `references/card-layout.md` — how to build the printable HTML card from note.json, the artwork and the photo
 +- `examples/` — finished samples (note.json, the artwork, the rendered card)
+ 
+ Before any handoff, apply the [current consent preflight](../routines/references/current-consent.md).
