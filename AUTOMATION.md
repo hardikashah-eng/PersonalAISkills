@@ -89,6 +89,8 @@ to a person to approve, never straight to the recipient.
 - Items are sent one at a time through each recipient's channel (a connector
   draft or post, or a share link), and you get a result for each.
 - Items with an unresolved safety flag are never in a "send all".
+- Recheck [current consent](skills/routines/references/current-consent.md) from an authorized source.
+  Stale, withdrawn or mismatched approval is **Needs review**, never “send all”.
 
 ## What never happens
 

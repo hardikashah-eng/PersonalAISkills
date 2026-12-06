@@ -41,9 +41,7 @@
 +The public checks block ticket and PR numbers, internal links, and words
  like confidential, unreleased, incident details and security issues. It flags
  metrics and requires `consent.named_person_ok` (the person said yes to being
-@@ -91,10 +92,7 @@
- ### 5. Deliver
- 
+@@ -95,8 +96,5 @@
 -```bash
 -python3 ../thankyou/scripts/share.py note.json --channel slack            # DM text
 -python3 ../thankyou/scripts/share.py note.json --channel slack --post     # #kudos channel post
@@ -72,8 +70,9 @@
 +kudos, shared with her.
  
  ## Make it regular (optional)
-@@ -132,4 +128,3 @@
+@@ -132,5 +128,4 @@
  - `references/kudos-patterns.md`: the formula, examples by kind of work, words to avoid, fairness
  - `references/linkedin.md`: when a public post is OK, consent, company policy, how to post
 -- `scripts/work_context.py`: read a GitHub PR or issue (read-only) for the facts
  - `examples/bea-retry-fix/`: one fix, four versions (DM, #kudos, manager note, LinkedIn)
+ 

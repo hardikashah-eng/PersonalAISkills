@@ -436,3 +436,5 @@ put the group's name in `recipient_name` (e.g. "the Platform team") and leave
 - `scripts/safety_check.py` — automated PII / financial / health / harshness scan
 - `scripts/render_card.py` — renders note.json + art.svg (+ optional photo, metadata stripped) into a printable HTML card
 - `examples/` — a finished sample (note.json, art.svg, rendered card)
+
+Before any handoff, apply the [current consent preflight](../routines/references/current-consent.md).

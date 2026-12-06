@@ -111,3 +111,5 @@ how to change or stop each one.
 - `references/catalog.md`: each routine, what it reads, what it prepares, and good default times
 - `references/platforms.md`: how to create routines in the Claude app, Claude Code, or by hand
 - `examples/team-lead/`: an example `routines.json`, the plan (`plan.txt`) and the generated routines (`routines-plan.json`)
+
+Recheck [current consent](references/current-consent.md) using its source on every run and before any later authorized send.

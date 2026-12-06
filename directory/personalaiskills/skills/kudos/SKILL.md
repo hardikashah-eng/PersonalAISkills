@@ -91,6 +91,8 @@ named). Rewrite internal details in public terms, or keep the kudos internal.
 
 ### 5. Deliver
 
+Follow the [current consent preflight](../routines/references/current-consent.md) for the selected audience.
+
 Prepare each version with `../thankyou/references/channel-formats.md`: the
 DM text (`body`), the #kudos channel post (`channel_post`), the note to their
 manager (`manager_note`, by email or chat), and the LinkedIn post (`public_post`).
@@ -128,3 +130,5 @@ user a review list. Nothing is posted until the user approves each one.
 - `references/kudos-patterns.md`: the formula, examples by kind of work, words to avoid, fairness
 - `references/linkedin.md`: when a public post is OK, consent, company policy, how to post
 - `examples/bea-retry-fix/`: one fix, four versions (DM, #kudos, manager note, LinkedIn)
+
+Include [evidence receipts](references/evidence-receipts.md) in the private draft preview and exclude them from the share copy.

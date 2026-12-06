@@ -1,0 +1,8 @@
+--- a/skills/routines/references/current-consent.md
++++ b/skills/routines/references/current-consent.md
+@@ -33,5 +33,4 @@
+    requires the owner's current exact approval at delivery.
+ 
+-Full edition: `python3 skills/routines/scripts/review_preflight.py preflight packet.json`.
+ Directory edition: apply the numbered checks directly, without running scripts.
+ 

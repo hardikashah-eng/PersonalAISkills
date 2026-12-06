@@ -90,6 +90,8 @@ named). Rewrite internal details in public terms, or keep the kudos internal.
 
 ### 5. Deliver
 
+Follow the [current consent preflight](../routines/references/current-consent.md) for the selected audience.
+
 ```bash
 python3 ../thankyou/scripts/share.py note.json --channel slack            # DM text
 python3 ../thankyou/scripts/share.py note.json --channel slack --post     # #kudos channel post
@@ -133,3 +135,5 @@ user a review list. Nothing is posted until the user approves each one.
 - `references/linkedin.md`: when a public post is OK, consent, company policy, how to post
 - `scripts/work_context.py`: read a GitHub PR or issue (read-only) for the facts
 - `examples/bea-retry-fix/`: one fix, four versions (DM, #kudos, manager note, LinkedIn)
+
+Include [evidence receipts](references/evidence-receipts.md) in the private draft preview and exclude them from the share copy.

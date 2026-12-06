@@ -111,3 +111,5 @@ runs the analysis and sends the user a private summary (`../routines/SKILL.md`).
 - `references/impact-story.md`: how to write the story, with an example
 - `references/sponsorship.md`: ways to elevate someone, nomination shape, the workload conversation
 - `examples/q4-platform/`: a quarter of evidence, the analysis, Chen's impact story, a nomination and a manager note
+
+Check each draft claim with [evidence receipts](../kudos/references/evidence-receipts.md); keep the receipts private.

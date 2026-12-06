@@ -90,3 +90,5 @@ Don't write or send the `body` until `opted_in` is true for both.
 
 - `references/intro-patterns.md`: kinds of introductions, asks and intros that work, what to avoid
 - `examples/chen-meets-ola/`: a new hire meets the engineer who built the part he's about to change
+
+Before drafting or sharing an introduction, apply the [current consent preflight](../routines/references/current-consent.md).
