@@ -6,6 +6,8 @@ argument-hint: "[person] [the work: PR URL, incident, doc, shift] [--dm|--channe
 
 # Kudos
 
+Before writing, follow [Ask about missing facts](../thankyou/references/missing-facts.md). When a consequential fact is ambiguous, pause and ask one focused question before drafting.
+
 "Great job!" fades in a minute. "Your retry fix in #482 stopped the 2 a.m.
 pages, and the tests you added mean nobody has to fear that code again" is
 remembered for years. This skill reads the actual work and names the specific

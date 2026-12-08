@@ -160,6 +160,30 @@ def share_link(channel: str, text: str, to: str | None, subject: str | None) -> 
     return None  # Signal, WeChat, KakaoTalk, Messenger, LinkedIn, Slack, Teams, Lark: copy and paste
 
 
+def channel_preview(note: dict, channel: str, *, post: bool = False, manager: bool = False,
+                    subject: str | None = None) -> dict:
+    """Describe a copy-only preview; never builds a link or touches attachment files."""
+    text = format_text(note, channel, post, manager)
+    short = channel in ("sms", "imessage")
+    attachments = note.get("attachments", [])
+    if not isinstance(attachments, list) or not all(isinstance(x, str) for x in attachments):
+        raise ValueError("attachments must be a list of display names")
+    return {
+        "channel": channel,
+        "subject": (subject or default_subject(note)) if channel == "email" else None,
+        "text": text,
+        "word_count": len(text.split()),
+        "utf16_units": len(text.encode("utf-16-le")) // 2,
+        "attachment_names": attachments,
+        "attachment_handling": ("not in SMS; send separately if appropriate" if channel == "sms"
+                                else "not embedded; attach manually in the destination app"),
+        "formatting": ("plain text; quote and photo are not embedded" if short
+                       else "copyable text; paragraph breaks preserved"),
+        "notice": "Copy-only preview; long text can span multiple SMS messages.",
+    }
+
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("note", type=Path)
@@ -170,6 +194,7 @@ def main() -> int:
                     help="posting to a channel (#kudos, a team thread): use channel_post from note.json")
     ap.add_argument("--manager", action="store_true",
                     help="the note to the person's manager (manager_note in note.json)")
+    ap.add_argument("--preview", action="store_true", help="copy-only preview; does not build a link")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     args = ap.parse_args()
 
@@ -178,6 +203,22 @@ def main() -> int:
     except (OSError, json.JSONDecodeError) as exc:
         print(f"error: cannot read {args.note}: {exc}", file=sys.stderr)
         return 2
+
+    if args.preview:
+        try:
+            result = channel_preview(note, args.channel, post=args.post,
+                                     manager=args.manager, subject=args.subject)
+        except ValueError as exc:
+            ap.error(str(exc))
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        else:
+            if result["subject"]:
+                print(f"Subject: {result['subject']}\n")
+            print(result["text"])
+            print(result["notice"])
+            print(f"Attachments: {result['attachment_handling']}")
+        return 0
 
     text = format_text(note, args.channel, args.post, args.manager)
     subject = (args.subject or default_subject(note)) if args.channel == "email" else None

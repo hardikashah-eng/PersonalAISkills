@@ -18,3 +18,5 @@ jobs:
           python-version: "3.12"
       - name: The directory edition is up to date and follows the directory rules
         run: python3 tools/build_directory.py check
+      - name: Offline draft and scheduling preview tests
+        run: python3 -m unittest discover -s tests -v
