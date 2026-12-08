@@ -6,6 +6,8 @@ argument-hint: "[--team <name> | --org <name> | --family [name]] [recipient] [oc
 
 # ThankYou
 
+Before writing, follow [Ask about missing facts](references/missing-facts.md). When a consequential fact is ambiguous, pause and ask one focused question before drafting. For delivery, use the [copy-only channel preview](references/channel-preview.md)
+
 A thank-you note lands when it proves the sender *noticed*. Generic gratitude
 ("thanks for everything!") is forgettable; "the Sunday you spent walking me
 through my first on-call incident is why I stayed in this field" is kept for

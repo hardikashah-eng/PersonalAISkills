@@ -21,6 +21,8 @@ import json
 import re
 import sys
 from pathlib import Path
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 DAYS = {"mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6, "sun": 0}
 WEEKDAYS = "1-5"
@@ -215,10 +217,52 @@ def plan(cfg: dict, only: set[str] | None) -> list[dict]:
     return out
 
 
+def resolve_wall_time(local: datetime, tz: ZoneInfo) -> datetime | None:
+    """Choose the earliest instance of a repeated time or first valid minute after a gap."""
+    day = local.date()
+    while local.date() == day:
+        candidate = local.replace(tzinfo=tz, fold=0)
+        if candidate.astimezone(timezone.utc).astimezone(tz).replace(tzinfo=None) == local:
+            return candidate
+        local += timedelta(minutes=1)
+    return None  # The entire date was skipped or no valid minute remains that day.
+
+
+def preview_occurrences(cfg: dict, first: date, days: int,
+                        only: set[str] | None = None) -> list[dict]:
+    """Expand existing local schedule rules without creating or running a routine."""
+    if not 1 <= days <= 366:
+        raise ValueError("days must be between 1 and 366")
+    tz = ZoneInfo(cfg["timezone"])
+    output = []
+    for routine in plan(cfg, only):
+        _, minute, hour, dom, month, dow = routine["cron"].split()
+        weekdays = set(range(1, 6)) if dow == "1-5" else (
+            None if dow == "*" else {int(v) for v in dow.split(",")})
+        months = None if month == "*" else {int(v) for v in month.split(",")}
+        for offset in range(days):
+            day = first + timedelta(days=offset)
+            if ((dom != "*" and day.day != int(dom))
+                    or (weekdays is not None and (day.weekday() + 1) % 7 not in weekdays)
+                    or (months is not None and day.month not in months)):
+                continue
+            target = datetime(day.year, day.month, day.day, int(hour), int(minute))
+            instant = resolve_wall_time(target, tz)
+            if instant is not None:
+                output.append({"routine": routine["key"], "local_date": day.isoformat(),
+                               "local_time": instant.isoformat(),
+                               "utc_time": instant.astimezone(timezone.utc).isoformat(),
+                               "occurrence_key": f"{routine['key']}:{tz.key}:{day.isoformat()}"})
+    return sorted(output, key=lambda row: (row["utc_time"], row["routine"]))
+
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("config", type=Path)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--preview-from", type=date.fromisoformat, help="first local date to preview (YYYY-MM-DD)")
+    ap.add_argument("--days", type=int, default=7, help="number of dates in a preview")
     ap.add_argument("--only", help="comma-separated routine keys")
     a = ap.parse_args()
     cfg = json.loads(a.config.read_text(encoding="utf-8"))
@@ -226,6 +270,13 @@ def main() -> int:
         if key not in cfg:
             sys.exit(f"routines.json needs {key!r}")
     only = {x.strip() for x in a.only.split(",")} if a.only else None
+    if a.preview_from:
+        try:
+            entries = preview_occurrences(cfg, a.preview_from, a.days, only)
+        except (ValueError, ZoneInfoNotFoundError) as exc:
+            ap.error(str(exc))
+        print(json.dumps(entries, indent=2, ensure_ascii=False))
+        return 0
     routines = plan(cfg, only)
     if a.json:
         print(json.dumps(routines, indent=2, ensure_ascii=False))

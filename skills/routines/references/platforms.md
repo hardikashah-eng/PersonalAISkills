@@ -32,3 +32,14 @@ prompt. Then:
 If no scheduling tool is available, give the user the plan and each prompt
 and schedule, and point them to claude.ai/code/routines or the desktop app's
 Schedule page.
+
+## Local-date preview and time changes
+
+Review the date and actual time when a schedule crosses daylight saving.
+The full edition routine planner can preview one occurrence per local date;
+it uses the first occurrence of a repeated time and moves a nonexistent
+time to the first valid minute on that same local date. The preview does not
+create or execute a routine. A host scheduler may handle time changes
+differently: check its preview or choose an unaffected hour if it cannot
+honor a once-per-local-date schedule. In the directory edition, use the
+scheduler's time zone preview and the same local-date review.
