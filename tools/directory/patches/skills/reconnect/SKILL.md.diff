@@ -1,13 +1,13 @@
 --- a/skills/reconnect/SKILL.md
 +++ b/skills/reconnect/SKILL.md
-@@ -128,5 +128,5 @@
+@@ -131,5 +131,5 @@
  (`../thankyou/references/sketch.md`): an original drawn SVG (default), or a
  freely licensed stock photo of a place, never of people, turned into a sketch
 -with `../thankyou/scripts/sketch_photo.py`. Then the opener changes. A sketch
 +when an image tool is available (`../thankyou/references/images.md`). Then the opener changes. A sketch
  isn't a found photo, so never write "found this from launch week" or
  "remember this?". Write something like "Made a little sketch of our Friday chai
-@@ -170,10 +170,7 @@
+@@ -173,10 +173,7 @@
  ### 5. Safety pass
  
 -```bash
@@ -21,7 +21,7 @@
 +surveillance-sounding phrases, and hidden asks. Fix every block; review
  the rest. Then re-read: *Would this be a pleasant surprise to receive? Easy to
  answer? Nothing that feels like pressure, guilt, or being watched?*
-@@ -182,11 +179,8 @@
+@@ -185,11 +182,8 @@
  
  For each person: the message (ready to paste), one line on why this hook, and
 -the variant if any. With a photo, render the cleaned copy so no hidden
@@ -37,7 +37,7 @@
 +and the clean photo (`../thankyou/references/card-layout.md`).
  
  Then deliver it on the channel they share, following
-@@ -195,8 +189,7 @@
+@@ -198,8 +192,7 @@
  WeChat, LINE, or KakaoTalk.
  
 -```bash
@@ -49,7 +49,7 @@
 +`../thankyou/references/images.md`.
  
  - **On chat apps**, the photo (or card image) goes first, then the short text.
-@@ -233,6 +226,6 @@
+@@ -236,6 +229,6 @@
  ```
  
 -`photo` is optional; the image itself is passed to `render_card.py` with
@@ -58,7 +58,7 @@
 +is `own`, `sketch`, or `stock` (with `credit` and `license`).
  
  ## Files
-@@ -241,5 +234,4 @@
+@@ -244,5 +237,4 @@
  - `references/hooks.md` — hook types, examples, what feels creepy or guilt-inducing
  - `examples/` — sample suggestion list and messages
 -- Shared with ThankYou: `../thankyou/references/{safety,language,art,photos,sketch,fun-facts,relationships-and-culture}.md`,

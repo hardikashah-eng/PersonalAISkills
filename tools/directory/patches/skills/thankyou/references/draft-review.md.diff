@@ -1,0 +1,21 @@
+--- a/skills/thankyou/references/draft-review.md
++++ b/skills/thankyou/references/draft-review.md
+@@ -21,14 +21,8 @@
+ 1. Open this checklist and the copy-only channel preview on this device. No
+    connector credentials or network access are needed.
+-2. In the full edition, if Python and
+-   `skills/thankyou/scripts/review_draft.py` are available, run
+-   `python3 skills/thankyou/scripts/review_draft.py reviewed.json proposed.json`.
+-   Use JSON objects with `audience`, `channel`, `text` strings and
+-   `commitments` and `attachment_ids` string lists (empty when absent).
+-3. If the script or Python is absent, as expected in the directory edition,
+-   compare the same five fields on paper or in a local text document. Mark
+-   changes or missing fields, show only the recipient-facing commitment changes,
+-   and return to the copy-only channel preview. Do not install anything or turn
+-   on connectors for this check.
++2. This edition is Markdown-only. Compare the same five fields on paper or
++   in a local text document. Mark changes or missing fields, show only the
++   recipient-facing commitment changes, and return to the copy-only channel
++   preview. Do not install anything or turn on connectors for this check.
+ 
+ Try it offline: change an approved one-to-one note's audience to a team channel.
