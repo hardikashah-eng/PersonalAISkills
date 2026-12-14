@@ -10,3 +10,5 @@ A preview is never a send action.
 
 In the full edition, the ThankYou share tool's preview option prints the
 copyable body and optional attachment names; it creates no app link.
+
+See the [offline draft review and consent scope check](draft-review.md) before carrying a reviewed draft into a different audience or channel.

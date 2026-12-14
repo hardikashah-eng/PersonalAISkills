@@ -6,6 +6,7 @@ description: Find people the user has drifted away from (old teammates, friends,
 # Reconnect
 
 Before writing, follow [Ask about missing facts](../thankyou/references/missing-facts.md). When a consequential fact is ambiguous, pause and ask one focused question before drafting.
+Before reusing a reviewed draft, run the [offline draft review and consent scope check](../thankyou/references/draft-review.md).
 
 Most relationships don't end; they drift. The hardest part of reaching back out
 is the first message: it feels awkward, so it never gets sent. This skill

@@ -1,6 +1,6 @@
 --- a/skills/thankyou/SKILL.md
 +++ b/skills/thankyou/SKILL.md
-@@ -289,9 +289,10 @@
+@@ -292,9 +292,10 @@
    needs to look real. Use only public domain, CC0, or free-to-use licences,
    checked on the photo's page. Scenes and objects only; never people, public
 -  figures, or anything from social media. Convert it with
@@ -14,7 +14,7 @@
 +  Set `"source": "sketch"` or `"stock"` so the safety check catches this.
  
  The user can also say no picture at all; the header drawing carries the card.
-@@ -299,19 +300,16 @@
+@@ -302,19 +303,16 @@
  ### 8. Safety pass — mandatory before showing the note
  
 -Run the automated check, then review by hand:
@@ -46,7 +46,7 @@
 +clean. Then re-read against the non-negotiables above — the checklist is a
  backstop, not a substitute for judgement. Ask: *Would the recipient feel seen
  and happy? Would anything make them uncomfortable if someone read it over their
-@@ -321,23 +319,12 @@
+@@ -324,23 +322,12 @@
  ### 9. Deliver
  
 -Render a card the user can view, print, or screenshot. Cards are **handwritten
@@ -78,7 +78,7 @@
 +(`references/images.md`).
  
  Then **deliver** it the way the user wants (`references/delivery.md`):
-@@ -350,11 +337,9 @@
+@@ -353,11 +340,9 @@
  2. **Format it for that channel**: email gets a subject and the full note;
     chat apps get the photo or card image first, then the text; SMS gets a
 -   short version; a team gets the channel-ready post.
@@ -94,14 +94,14 @@
 +   specific moment (put it in `short_body`), and check it again.
  3. **Deliver**:
     - **A connected app can send** (Gmail, Outlook, Slack, Teams, Lark, …):
-@@ -400,5 +385,5 @@
+@@ -403,5 +388,5 @@
  `translation` is used when the quote is in another language (shown under it).
  `direction` is `rtl` for Arabic, Hebrew, Urdu, Persian.
 -`photo` is optional; the image file itself is passed with `--photo`. Its
 +`photo` is optional; it describes the image that goes in the card. Its
  `source` is `own` (the user's photo), `sketch` (drawn), or `stock` (with
  `credit`, `license`, and `url`).
-@@ -412,6 +397,6 @@
+@@ -415,6 +400,6 @@
  `audience` is `individual` (default), `team`, `org`, or `family`. For a group,
  put the group's name in `recipient_name` (e.g. "the Platform team") and leave
 -`recipient_first_name` out; the optional `roster` list is what
@@ -110,7 +110,7 @@
 +check compares against.
  
  ## Files
-@@ -429,10 +414,8 @@
+@@ -432,10 +417,8 @@
  - `references/fun-facts.md` — the optional P.S. fun fact: rules and a verified fact bank with sources
  - `references/sketch.md` — no photo: a drawn pencil sketch, or a freely licensed stock photo as a sketch; honesty rules
 -- `scripts/sketch_photo.py` — turns a stock photo into a graphite pencil sketch (needs Pillow; strips metadata)

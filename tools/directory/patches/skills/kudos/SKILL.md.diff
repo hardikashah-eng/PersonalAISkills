@@ -1,6 +1,6 @@
 --- a/skills/kudos/SKILL.md
 +++ b/skills/kudos/SKILL.md
-@@ -24,6 +24,6 @@
+@@ -27,6 +27,6 @@
     others, mentoring, the on-call shift where nothing went wrong.
  4. **Fair and inclusive.** Credit everyone who did the work. Notice people in
 -   other time zones and quieter roles. `../feedback/scripts/growth_log.py gaps`
@@ -9,7 +9,7 @@
 +   (`../feedback/references/growth-log.md`) shows who hasn't been recognized lately, and Spotlight (`../spotlight/SKILL.md`)
     finds people whose help keeps coming up week after week.
  5. **Private stays private.** No health, personal life, salary or performance
-@@ -41,6 +41,8 @@
+@@ -44,6 +44,8 @@
  the incident ticket, the design doc, the on-call handoff, the thread.
  
 -- **GitHub:** `python3 scripts/work_context.py <PR or issue URL>` (read-only,
@@ -20,7 +20,7 @@
 +  neither is available, ask the user to paste the link and a line about it.
  - **GitLab, Bitbucket, Jira, Confluence, PagerDuty, Lark, Google Docs, Notion,
    Slack threads:** through the user's connectors. Read only the item named.
-@@ -74,15 +76,14 @@
+@@ -77,15 +79,14 @@
  
  Quick mode is the default: text only (`"text_only": true`). A card
 -(`../thankyou/scripts/render_card.py`) is for milestones such as a launch,
@@ -41,7 +41,7 @@
 +The public checks block ticket and PR numbers, internal links, and words
  like confidential, unreleased, incident details and security issues. It flags
  metrics and requires `consent.named_person_ok` (the person said yes to being
-@@ -91,10 +92,7 @@
+@@ -94,10 +95,7 @@
  ### 5. Deliver
  
 -```bash
@@ -55,7 +55,7 @@
 +manager (`manager_note`, by email or chat), and the LinkedIn post (`public_post`).
  
  With a connector (Slack, Lark, Teams), Claude can create the draft or post
-@@ -106,11 +104,9 @@
+@@ -109,11 +107,9 @@
  ### 6. Log the strength (optional, `--log`)
  
 -Add it to the user's private growth log, so it's there for 1:1s and reviews:
@@ -72,7 +72,7 @@
 +kudos, shared with her.
  
  ## Make it regular (optional)
-@@ -132,4 +128,3 @@
+@@ -135,4 +131,3 @@
  - `references/kudos-patterns.md`: the formula, examples by kind of work, words to avoid, fairness
  - `references/linkedin.md`: when a public post is OK, consent, company policy, how to post
 -- `scripts/work_context.py`: read a GitHub PR or issue (read-only) for the facts
